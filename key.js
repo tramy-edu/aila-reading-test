@@ -52,6 +52,7 @@ function levelOf(pp,total){
  if(pp[1]>=60){c="B1+";t="Place at upper B1. Add longer texts and the Passage 2 grammar."}
  if(pp[1]>=60&&pp[2]>=60){c="B2 (emerging)";t="Place at lower B2. Practise inference and the Passage 3 grammar."}
  if(pp[1]>=60&&pp[2]>=60&&pp[3]>=60&&total>=32){c="B2";t="Place at B2. Extend with longer authentic academic texts."}
+ if(pp[1]<60&&(pp[2]>=60||pp[3]>=60))t+=" Your scores are uneven across the passages, so your teacher will review your placement.";
  return{code:c,txt:t};
 }
 function mastery(p){return p>=70?"Secure":p>=40?"Developing":"Needs work"}
