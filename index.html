@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B1–B2 Reading Placement Test</title>
+<style>
+:root{--bg:#f5f8fc;--card:#fff;--ink:#12233a;--mut:#5a6b82;--line:#d9e2ee;--pri:#1668e3;--pri2:#e6f0ff;--ok:#0f8a5f;--okbg:#e3f6ee;--bad:#c23b3b;--badbg:#fdeaea;--warn:#8a5a00;--warnbg:#fff3d6;--amber:#d98f00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1625;--card:#162236;--ink:#e8eef8;--mut:#9fb0c8;--line:#2a3a54;--pri:#5b9bff;--pri2:#1c2f52;--ok:#4fd1a0;--okbg:#10382c;--bad:#ff8a8a;--badbg:#3d1d1d;--warn:#ffd27a;--warnbg:#3a2e10;--amber:#ffc24d}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header.top h1{font-size:16px;margin:0;flex:1;min-width:180px}
+.pill{background:var(--pri2);color:var(--pri);border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.timer.low{background:var(--badbg);color:var(--bad)}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+h2{font-size:20px;margin:0 0 8px}h3{font-size:17px;margin:0 0 6px}
+.mut{color:var(--mut);font-size:14px}
+.rule{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:12px 14px;font-size:15px}
+.rule b{display:block;margin-bottom:2px}
+ul.clean{margin:8px 0;padding-left:20px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--pri);background:var(--pri);color:#fff;padding:9px 16px;font-weight:600}
+button.sec{background:transparent;color:var(--pri)}
+button.tab{background:transparent;color:var(--ink);border:1px solid var(--line);padding:7px 14px}
+button.tab[aria-pressed=true]{background:var(--pri);color:#fff;border-color:var(--pri)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+input[type=text],textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+label.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.row{grid-template-columns:1fr}}
+.pnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.test{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:start}
+@media (max-width:900px){.test{grid-template-columns:1fr}}
+.passage{position:sticky;top:64px;max-height:calc(100vh - 150px);overflow:auto}
+@media (max-width:900px){.passage{position:static;max-height:none}}
+.passage p{margin:0 0 12px;font-size:17px}
+.passage .pn{display:inline-block;min-width:22px;font-weight:700;color:var(--pri)}
+.passage p.hl{background:var(--warnbg)}
+.q{border-top:1px solid var(--line);padding:14px 0}
+.q.first{border-top:0}
+.q .qt{font-weight:600;margin-bottom:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
+.opt:has(input:checked){border-color:var(--pri);background:var(--pri2)}
+.opt input{margin-top:5px}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--pri2);color:var(--pri);margin-left:6px}
+.res-ok{background:var(--okbg);color:var(--ok)}.res-bad{background:var(--badbg);color:var(--bad)}.res-warn{background:var(--warnbg);color:var(--warn)}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;position:relative}.bar i{display:block;height:100%;background:var(--pri)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.hide{display:none!important}
+.key{background:var(--okbg);color:var(--ok);border-radius:8px;padding:6px 10px;font-size:14px;margin-top:6px}
+.sc{display:flex;gap:14px;margin-top:6px;flex-wrap:wrap}
+.sc label{display:flex;gap:4px;align-items:center;font-weight:600}
+.sticky-sub{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .v{font-size:32px;font-weight:800;color:var(--pri);line-height:1.1}
+.kpi .l{font-size:13px;color:var(--mut)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.charts .card{margin:0}
+svg text{font-family:inherit;fill:var(--ink)}
+svg .mu{fill:var(--mut)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.gap{height:16px}
+pre.rep{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+tr.sel td{background:var(--pri2)}
+.ev{background:var(--pri2);border-radius:10px;padding:10px 14px;margin-top:8px;font-size:15px}
+</style>
+
+<header class="top">
+  <h1>B1–B2 Reading Placement Test <span class="mut">· 4 passages · 40 questions · AI use PROHIBITED</span></h1>
+  <span id="prog" class="pill hide">0 / 40 answered</span>
+  <span id="timer" class="pill timer hide">60:00</span>
+</header>
+<nav id="nav" class="nav hide" aria-label="Teacher navigation">
+  <button class="tab" data-v="dash">Overview and charts</button>
+  <button class="tab" data-v="subs">Submissions and scoring</button>
+  <button class="tab" data-v="report">Final report data</button>
+  <button class="tab" data-v="defence">Defence: 5 questions</button>
+  <button class="tab" data-v="preview">Preview the test</button>
+  <span class="pill" style="margin-left:auto">Teacher view: only you can see this</span>
+</nav>
+
+<main>
+<div id="admin" class="hide"></div>
+
+<section id="start" class="card hide">
+  <h2>Welcome to the entry-level placement test</h2>
+  <p class="mut">Level: B1 to B2 (CEFR) · University EFL · 60 minutes · 4 passages · 40 questions · 40 points</p>
+  <p>This test shows your starting reading level. After you submit, you will see your result, the vocabulary to learn for each topic, the grammar to study, and the questions to review.</p>
+  <div class="rule"><b>AI rule for this test: PROHIBITED</b>
+    This test measures your own reading. Do not use ChatGPT or any AI tool, translation apps, dictionaries or help from other people. Do not copy any passage or question into any app. Phones stay in your bag. You may underline or take notes on paper.</div>
+  <h3 style="margin-top:16px">Instructions</h3>
+  <ul class="clean">
+    <li>There are 4 passages with 10 questions each. The passages get more difficult from 1 to 4. Plan about 15 minutes per passage.</li>
+    <li>Each passage has: 5 multiple-choice questions, 3 True / False / Not Given questions and 2 short-answer questions.</li>
+    <li>For True / False / Not Given, use only the information in the passage, not your own knowledge.</li>
+    <li>For short answers, write ONLY the number of words asked, taken from the passage. Spelling mistakes are not penalised if the word is clear.</li>
+    <li>Use the passage buttons to move between passages. Your answers are kept. The test submits automatically at 0:00.</li>
+  </ul>
+  <div class="row" style="margin-top:12px">
+    <div><label for="sname" class="mut">Student code (no full name needed)</label><input id="sname" type="text" autocomplete="off" placeholder="e.g. S07"></div>
+    <div><label for="sclass" class="mut">Class</label><input id="sclass" type="text" autocomplete="off" placeholder="e.g. Reading 1A"></div>
+  </div>
+  <label class="chk"><input id="decl" type="checkbox"> <span>I will complete this reading test independently. I will not use AI tools, translation apps or any unauthorised help.</span></label>
+  <div id="startMsg" class="rule hide" style="margin-bottom:12px"></div>
+  <button id="startBtn" disabled>Start test</button>
+  <p class="mut" style="margin-top:12px">Privacy: your answers are saved with your student code and class only, and are visible to your teacher only. No full name is needed. If the page or internet fails, the teacher will give you the paper version and extra time.</p>
+</section>
+
+<section id="testView" class="hide">
+  <div class="pnav" id="pnav"></div>
+  <div class="test">
+    <article class="card passage" aria-label="Reading passage"><div id="passage"></div></article>
+    <div id="qs"></div>
+  </div>
+  <div class="sticky-sub card">
+    <span class="mut" id="warn">Check your answers before you submit.</span>
+    <span><button id="prevBtn" class="sec">Previous</button> <button id="nextBtn" class="sec">Next passage</button> <button id="submitBtn">Submit test</button></span>
+  </div>
+</section>
+
+<section id="done" class="card hide">
+  <h2 id="doneH">Test submitted</h2>
+  <p id="doneP">Your answers have been recorded. Please tell your teacher you have finished.</p>
+  <div id="fb"></div>
+</section>
+</main>
+<div id="toast" class="toast hide" role="status"></div>
+
+<script type="module" src="fb.js"></script>
+<script>
+var PS=[
+{title:"The Role of Technology in University Learning",lv:"B1",paras:[
+"Technology has become an important part of university education. Today, many students use digital devices, online platforms, and educational applications to support their learning. These tools provide students with easier access to information and allow them to study beyond the traditional classroom.",
+"One major advantage of educational technology is flexibility. Students can access online learning materials at different times and from different locations. For example, a student who has difficulty understanding a lesson can watch recorded lectures again. This allows learners to study at their own pace and review difficult information when necessary.",
+"Technology also encourages independent learning. Students can search for academic information, read online articles, and complete interactive exercises. Some educational platforms provide immediate feedback, helping learners recognize their mistakes and improve their understanding. As a result, students may become more responsible for their own learning progress.",
+"However, technology also creates several challenges. One common problem is distraction. Social media notifications, online games, and entertainment websites may interrupt students while they are studying. In addition, spending too much time using digital devices can make it difficult for students to maintain concentration.",
+"Another challenge is the reliability of online information. Not all websites provide accurate or trustworthy content. Students therefore need to develop critical reading skills to identify reliable sources, compare information, and recognize misleading claims.",
+"In conclusion, technology can make university learning more flexible and accessible. Nevertheless, students should use digital tools carefully and develop the ability to evaluate information. Technology is most effective when it supports, rather than replaces, active learning and critical thinking."]},
+{title:"Sleep and Learning",lv:"B1+",paras:[
+"Many university students believe that studying late at night is the best way to prepare for an exam. They stay awake until the early morning, drink coffee, and hope to remember as much as possible. However, research on sleep suggests that this habit may do more harm than good.",
+"During sleep, the brain does not simply rest. It sorts the information received during the day and stores important details in long-term memory. Students who sleep after studying are therefore more likely to remember what they have learned than students who stay awake.",
+"Lack of sleep also affects concentration. A tired student finds it harder to focus on a lecture, takes longer to solve problems, and makes more mistakes. Tired people may also feel less patient and more anxious, which can make exam situations even more stressful.",
+"Sleep experts usually recommend that young adults sleep between seven and nine hours a night. They also suggest keeping regular times for going to bed and waking up, because the body works best with a stable routine. Using phones or laptops just before bed can make falling asleep more difficult, since bright screens keep the brain alert.",
+"Some universities have started to respond to these findings. A few have moved the start of first lessons to a later hour, while others offer workshops that teach students how to plan their time so that they do not need to study all night. These measures are still new, and their long-term effects are not yet clear.",
+"In short, sleep is not time lost from studying; it is part of studying. Students who plan their revision carefully and protect their sleep are likely to perform better than those who rely on last-minute effort."]},
+{title:"Reading on Paper and on Screen",lv:"B2",paras:[
+"As more textbooks, newspapers and novels become available online, many readers now choose screens over paper. Digital reading is cheaper, easier to carry and quick to search. Yet a growing number of studies suggest that the medium may influence how well readers understand and remember what they read.",
+"One explanation concerns physical orientation. A printed book has a clear beginning, middle and end that the reader can feel in their hands, which helps them to build a mental map of the text. On a screen, the words usually scroll past, and readers may find it harder to remember where a particular idea appeared.",
+"Another factor is reading behaviour. Many people read on screens in a hurry, scanning headlines and jumping between tabs. This habit can carry over even when they read longer academic texts, leading to shallower understanding. Paper, by contrast, tends to be associated with slower, more concentrated reading, although this is partly a matter of habit rather than the paper itself.",
+"It would be a mistake, however, to conclude that digital reading is inferior. Screens offer advantages that paper cannot match: readers can adjust the size of the text, listen to a recording, and look up unfamiliar words instantly. For readers with visual difficulties, digital tools can make reading possible at all. Researchers also note that results vary considerably between individuals and types of text.",
+"The most sensible advice, then, is to choose the medium according to the purpose. For quick reference or a short article, a screen may be perfectly adequate. For a difficult chapter that must be understood in detail, readers might print it, or at least turn off notifications and read without interruption. Whichever medium is used, deliberate reading habits matter more than the device."]},
+{title:"Green Spaces in Growing Cities",lv:"B2",paras:[
+"By the middle of this century, around two thirds of the world’s population is expected to live in cities. Rapid urban growth brings many benefits, including jobs and services, but it also puts pressure on the environment and on residents’ health. In response, planners are paying increasing attention to green spaces such as parks, gardens and tree-lined streets.",
+"The benefits of green spaces are both physical and psychological. Trees provide shade and can reduce temperatures in summer, a valuable effect as cities become hotter. Plants also absorb some air pollution and help soil to absorb heavy rain, which lowers the risk of flooding. Meanwhile, studies indicate that time spent near greenery is linked to lower stress and better mood, although it is difficult to prove that nature alone causes these effects.",
+"Creating green space in a crowded city is not simple, however. Land is expensive, and many local governments must decide between building new housing and preserving an open area. Some cities have therefore turned to creative solutions, such as planting vegetation on the roofs of buildings, converting unused railway lines into walking routes, and encouraging residents to create small community gardens.",
+"There is also the question of fairness. Wealthier neighbourhoods often have more and better-maintained parks than poorer ones, so the people who might benefit most from green space may have the least access to it. Urban planners increasingly argue that new parks should be placed where they are needed most, not simply where land is cheapest.",
+"Critics warn that improving a neighbourhood can have unintended consequences. When a new park makes an area more attractive, property prices may rise, forcing long-term residents to move away. Planners are therefore beginning to combine green projects with measures to keep housing affordable. Whether these policies will succeed remains to be seen."]}];
+
+var OUT={O1:"O1 Main idea",O2:"O2 Details",O3:"O3 Vocabulary",O4:"O4 Stated vs. not",O5:"O5 Inference"};
+function mc(n,p,o,q,c){return {n:n,p:p,t:"mc",o:o,q:q,c:c}}
+function tf(n,p,q){return {n:n,p:p,t:"tf",o:"O4",q:q}}
+function sa(n,p,o,q){return {n:n,p:p,t:"sa",o:o,q:q}}
+var Q=[
+mc(1,0,"O1","What is the main purpose of the passage?",["To explain why traditional classrooms are no longer useful.","To discuss the advantages and challenges of technology in university learning.","To describe the development of social media.","To encourage students to spend more time online."]),
+mc(2,0,"O2","According to the passage, what is one benefit of recorded lectures?",["Students can avoid attending all university classes.","Students can review difficult lessons when necessary.","Students can receive higher grades automatically.","Students can communicate directly with their teachers."]),
+mc(3,0,"O2","How does technology encourage independent learning?",["By allowing students to search for information and complete exercises.","By reducing the amount of information students need to read.","By replacing teachers in every learning activity.","By preventing students from making mistakes."]),
+mc(4,0,"O3","The word “reliable” in paragraph 5 is closest in meaning to:",["Expensive.","Trustworthy.","Complicated.","Popular."]),
+mc(5,0,"O5","What does the author suggest in the conclusion?",["Technology should completely replace traditional learning.","Students should stop using educational applications.","Technology should support active learning and critical thinking.","Students should depend on online platforms for all their education."]),
+tf(6,0,"Students can access online learning materials from different locations."),
+tf(7,0,"All online educational websites provide accurate information."),
+tf(8,0,"Most university students prefer studying online rather than attending traditional classes."),
+sa(9,0,"O2","Name ONE thing that may distract students while they are studying. (up to THREE words)"),
+sa(10,0,"O2","Complete the sentence: Technology is most effective when it supports active learning and ______ ______. (TWO words)"),
+mc(11,1,"O1","What is the main message of the passage?",["Coffee helps students stay awake and study for longer.","Universities should cancel early lessons.","Students need more than nine hours of sleep a night.","Sleep supports learning and should be part of exam preparation."]),
+mc(12,1,"O2","According to paragraph 2, what does the brain do during sleep?",["It stops processing information.","It deletes most of the day’s information.","It sorts information and stores important details.","It prepares answers for the next day’s exams."]),
+mc(13,1,"O2","Which result of lack of sleep is mentioned in paragraph 3?",["Students make more mistakes.","Students read more quickly.","Students become more patient.","Students forget to eat."]),
+mc(14,1,"O3","The word “stable” in paragraph 4 is closest in meaning to:",["strict","short","unusual","steady and regular"]),
+mc(15,1,"O5","What does the writer suggest about last-minute effort?",["It is the most reliable way to succeed.","It is recommended by sleep experts.","It is less effective than careful planning.","It is common only in universities."]),
+tf(16,1,"Sleeping after studying can help students remember information."),
+tf(17,1,"Students who drink coffee always perform worse in exams."),
+tf(18,1,"All universities have moved their first lessons to a later time."),
+sa(19,1,"O2","How many hours of sleep do sleep experts usually recommend for young adults? (up to FOUR words)"),
+sa(20,1,"O2","Complete the sentence: Bright screens keep the ______ alert. (ONE word)"),
+mc(21,2,"O1","What is the writer’s main purpose?",["To explain how the reading medium may affect understanding and to suggest sensible choices.","To persuade readers to stop using screens.","To describe how printed books are made.","To compare the prices of e-books and paper books."]),
+mc(22,2,"O2","According to paragraph 2, why may printed books help readers?",["They are lighter than tablets.","They contain fewer words.","They use larger text.","They give a physical sense of where information is."]),
+mc(23,2,"O5","What does the writer suggest about the idea that paper leads to deeper reading?",["It is entirely caused by the paper itself.","It is partly due to reading habits.","It is completely false.","It applies only to novels."]),
+mc(24,2,"O3","The word “shallower” in paragraph 3 is closest in meaning to:",["faster","more careful","less detailed","more enjoyable"]),
+mc(25,2,"O2","Which advantage of screens is mentioned in paragraph 4?",["Readers can look up unfamiliar words instantly.","They never need charging.","They improve eyesight.","They are always cheaper than library books."]),
+tf(26,2,"Digital reading is cheaper and easier to carry than paper reading."),
+tf(27,2,"Researchers have found that all readers understand less on screen."),
+tf(28,2,"Reading on screens is more popular among university students than among school pupils."),
+sa(29,2,"O2","Paragraph 4 says digital tools can help readers with what kind of difficulties? (ONE or TWO words)"),
+sa(30,2,"O2","Complete the sentence: Deliberate reading ______ matter more than the device. (ONE word)"),
+mc(31,3,"O1","What is the passage mainly about?",["Why people are leaving cities for the countryside.","How to design a roof garden.","The causes of urban flooding.","The benefits, difficulties and social effects of adding green space to cities."]),
+mc(32,3,"O2","According to paragraph 2, how do plants help to reduce flooding?",["They block rivers from overflowing.","They help soil to absorb heavy rain.","They cool the air at night.","They filter drinking water."]),
+mc(33,3,"O5","What does the writer suggest about studies on greenery and stress?",["They prove that nature directly causes lower stress.","They found no connection between greenery and mood.","They show a link, but the cause is hard to prove.","They were carried out only in summer."]),
+mc(34,3,"O3","The word “converting” in paragraph 3 is closest in meaning to:",["changing","removing","selling","protecting"]),
+mc(35,3,"O2","Why do planners argue that new parks should go where they are needed most?",["Land there is cheaper.","Wealthier residents asked for them.","Parks there are already well maintained.","People who might benefit most often have the least access."]),
+tf(36,3,"Trees can reduce temperatures in summer."),
+tf(37,3,"Community gardens are cheaper to create than roof gardens."),
+tf(38,3,"Improving a neighbourhood always forces residents to leave."),
+sa(39,3,"O2","What kind of unused transport route has been converted into walking routes? (TWO words)"),
+sa(40,3,"O2","Around what fraction of the world’s population is expected to live in cities by the middle of this century? (TWO words)")];
+
+var db=null,user=null,isOwner=false,uid=null,preview=false;
+var ans={},started=false,left=3600,tick=null,meta={},cur=0;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.remove("hide");setTimeout(function(){t.classList.add("hide")},2400)}
+function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?"0":"")+m+":"+(x<10?"0":"")+x}
+function qk(n){return "q"+n}
+function loadJS(src,ok,bad){if(src==="key.js"&&typeof renderFeedback==="function"){ok();return}var e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=bad||function(){};document.body.appendChild(e)}
+function show(id,on){$(id).classList.toggle("hide",!on)}
+
+function build(){
+ var ph="",qh="";
+ PS.forEach(function(p,i){
+  ph+='<div class="pp hide" data-p="'+i+'"><h2>Passage '+(i+1)+': '+esc(p.title)+' <span class="tag">'+p.lv+'</span></h2>'+p.paras.map(function(t,j){return '<p><span class="pn">'+(j+1)+'</span> '+esc(t)+'</p>'}).join("")+'<p class="mut">Original passage written for this project. Tip: click a paragraph to highlight it.</p></div>';
+  var b='<div class="pq hide" data-p="'+i+'">';
+  [["mc","Multiple choice","Choose the best answer."],["tf","True / False / Not Given","True: agrees with the passage · False: the passage says the opposite · Not Given: the passage does not say."],["sa","Short answers","Write ONLY the number of words asked, taken from the passage."]].forEach(function(sec){
+   b+='<div class="card"><h2>'+sec[1]+'</h2><p class="mut">'+sec[2]+'</p>';
+   var first=true;
+   Q.filter(function(q){return q.p===i&&q.t===sec[0]}).forEach(function(q){
+    b+='<div class="q'+(first?' first':'')+'"><div class="qt">Q'+q.n+'. '+esc(q.q)+'</div>';first=false;
+    if(q.t==="mc")b+=q.c.map(function(c,k){return '<label class="opt"><input type="radio" name="q'+q.n+'" value="'+k+'"><span><b>'+"ABCD"[k]+'.</b> '+esc(c)+'</span></label>'}).join("");
+    else if(q.t==="tf")b+=["True","False","Not Given"].map(function(c){return '<label class="opt"><input type="radio" name="q'+q.n+'" value="'+c+'"><span>'+c+'</span></label>'}).join("");
+    else b+='<input type="text" name="q'+q.n+'" autocomplete="off" aria-label="Answer to question '+q.n+'" placeholder="Your answer">';
+    b+='</div>';
+   });
+   b+='</div>';
+  });
+  qh+=b+'</div>';
+ });
+ $("passage").innerHTML=ph;$("qs").innerHTML=qh;
+ $("passage").addEventListener("click",function(e){var p=e.target.closest("p");if(p&&!p.classList.contains("mut"))p.classList.toggle("hl")});
+ $("pnav").innerHTML=PS.map(function(p,i){return '<button class="tab" data-p="'+i+'" aria-pressed="false">Passage '+(i+1)+' <span class="mut" id="pc'+i+'">0/10</span></button>'}).join("");
+ $("pnav").addEventListener("click",function(e){var b=e.target.closest("button");if(b)goP(Number(b.getAttribute("data-p")))});
+ document.querySelectorAll("#qs input").forEach(function(el){el.addEventListener("input",collect);el.addEventListener("change",collect)});
+ $("prevBtn").addEventListener("click",function(){goP(cur-1)});
+ $("nextBtn").addEventListener("click",function(){goP(cur+1)});
+}
+function goP(i){
+ if(i<0||i>=PS.length)return;
+ cur=i;
+ document.querySelectorAll(".pp,.pq").forEach(function(el){el.classList.toggle("hide",Number(el.getAttribute("data-p"))!==i)});
+ document.querySelectorAll("#pnav button").forEach(function(b){b.setAttribute("aria-pressed",String(Number(b.getAttribute("data-p"))===i))});
+ $("prevBtn").disabled=i===0;$("nextBtn").disabled=i===PS.length-1;
+ $("passage").parentNode.scrollTop=0;window.scrollTo(0,0);
+}
+function collect(){
+ var n=0,pc=[0,0,0,0];
+ Q.forEach(function(q){
+  var v=null;
+  if(q.t==="sa"){var t=document.querySelector('input[name=q'+q.n+']');v=t.value.trim()||null}
+  else{var r=document.querySelector('input[name=q'+q.n+']:checked');v=r?r.value:null}
+  ans[q.n]=v;if(v!==null){n++;pc[q.p]++}
+ });
+ $("prog").textContent=n+" / 40 answered";
+ pc.forEach(function(c,i){$("pc"+i).textContent=c+"/10"});
+ return n;
+}
+function resetTest(){
+ ans={};left=3600;meta={};started=false;
+ document.querySelectorAll("#qs input[type=radio]").forEach(function(r){r.checked=false});
+ document.querySelectorAll("#qs input[type=text]").forEach(function(t){t.value=""});
+ $("decl").checked=false;$("startBtn").disabled=true;$("warn").textContent="Check your answers before you submit.";$("warn").style.color="";
+ $("timer").classList.remove("low");collect();
+}
+function openStart(isPrev){
+ preview=!!isPrev;resetTest();clearInterval(tick);$("fb").innerHTML="";
+ ["admin","testView","done"].forEach(function(i){show(i,false)});
+ show("prog",false);show("timer",false);show("start",true);
+ var msg=$("startMsg");
+ if(preview){msg.textContent="Preview mode: nothing is saved.";msg.classList.remove("hide")}
+ else if(!db||!uid){msg.textContent="You are not signed in, or saving is unavailable for you. You can still take the test and get your personal feedback, but your teacher will NOT see your result. Copy your result at the end and send it to your teacher.";msg.classList.remove("hide")}
+ else msg.classList.add("hide");
+ if(!preview&&db&&uid){
+  db.doc("submissions/"+uid).get().then(function(s){
+   if(s.exists){show("start",false);show("done",true);$("doneH").textContent="Already submitted";$("doneP").textContent="Your test was already recorded. Each student can submit once. Ask your teacher if you need a retest. Your feedback is below.";var d0=s.data()||{},ra=d0.answers||{},m0={};Q.forEach(function(q){m0[q.n]=ra[qk(q.n)]===undefined?null:ra[qk(q.n)]});loadJS("key.js",function(){$("fb").innerHTML=renderFeedback(m0,"");var c=$("copyMine");if(c)c.addEventListener("click",function(){try{navigator.clipboard.writeText(feedbackText(m0)).then(function(){toast("Result copied")},function(){})}catch(e){}})})}
+  },function(){});
+ }
+}
+function start(){
+ meta={code:$("sname").value.trim()||"(no code)",cls:$("sclass").value.trim()||"(no class)"};
+ show("start",false);show("testView",true);show("prog",true);show("timer",true);
+ started=true;$("timer").textContent=fmt(left);goP(0);
+ tick=setInterval(function(){left--;$("timer").textContent=fmt(Math.max(left,0));
+  if(left<=300)$("timer").classList.add("low");
+  if(left<=0)finish(true)},1000);
+}
+function finish(force){
+ var n=collect();
+ if(!force&&n<40&&!meta.warned){meta.warned=true;$("warn").textContent="You have answered "+n+" of 40 questions. Press Submit again to finish anyway.";$("warn").style.color="var(--bad)";return}
+ clearInterval(tick);started=false;
+ var used=3600-Math.max(left,0);
+ show("testView",false);show("timer",false);show("prog",false);show("done",true);
+ window.scrollTo(0,0);
+ if(preview){$("doneH").textContent="Preview finished";$("doneP").textContent="Nothing was saved. This is what a student sees:";var pa={};Q.forEach(function(q){pa[q.n]=ans[q.n]===undefined?null:ans[q.n]});loadJS("key.js",function(){$("fb").innerHTML=renderFeedback(pa,"");});return}
+ var a={};Q.forEach(function(q){a[qk(q.n)]=ans[q.n]===undefined?null:ans[q.n]});
+ var rec={code:meta.code,cls:meta.cls,answers:a,used:used,at:new Date().toISOString(),decl:true,v:2};
+ var myAns={};Q.forEach(function(q){myAns[q.n]=ans[q.n]===undefined?null:ans[q.n]});
+ function showFb(note){loadJS("key.js",function(){$("fb").innerHTML=renderFeedback(myAns,note);var c=$("copyMine");if(c)c.addEventListener("click",function(){var t=feedbackText(myAns);try{navigator.clipboard.writeText(t).then(function(){toast("Result copied")},function(){toast("Select and copy your result")})}catch(e){toast("Select and copy your result")}})},function(){$("fb").innerHTML='<p class="rule">Your feedback could not load. Tell your teacher.</p>'})}
+ $("doneH").textContent="Submitting…";$("doneP").textContent="Please wait. Do not close this page.";
+ if(!db||!uid){$("doneH").textContent="Test finished (not saved)";$("doneP").textContent="You are not signed in, so your teacher cannot see this result. Copy your result below and send it to your teacher.";showFb("Not saved: send your copied result to your teacher.");return}
+ db.doc("submissions/"+uid).set(rec).then(function(){
+  $("doneH").textContent="Test submitted";$("doneP").textContent="Your answers have been recorded. Your personal feedback is below. Please tell your teacher you have finished.";showFb("");
+ },function(e){
+  $("doneH").textContent="Test finished (not saved)";$("doneP").textContent="Your answers could not be saved ("+esc(e&&e.code||"error")+"). Copy your result below and tell your teacher.";showFb("Not saved: send your copied result to your teacher.");
+ });
+}
+
+/* ---------- init ---------- */
+$("decl").addEventListener("change",function(){$("startBtn").disabled=!$("decl").checked});
+$("startBtn").addEventListener("click",start);
+$("submitBtn").addEventListener("click",function(){finish(false)});
+build();
+(async function(){
+ var F=null;
+ try{var t0=Date.now();while(!window.fbReady&&Date.now()-t0<8000)await new Promise(function(r){setTimeout(r,50)});F=await window.fbReady}catch(e){F=null}
+ if(F){db=F.db;isOwner=F.isOwner;uid=F.uid}
+ var wantAdmin=false;try{wantAdmin=(location.hash==="#admin")}catch(e){}
+ if(wantAdmin&&!isOwner){
+  var ov=document.createElement("div");ov.style.cssText="position:fixed;inset:0;background:rgba(255,255,255,.97);z-index:99;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:inherit";
+  ov.innerHTML='<div><h2>Teacher dashboard</h2><p>Sign in with the teacher Google account to open the dashboard.</p><p id="adm_err" style="color:#b91c1c"></p><button id="adm_btn" style="font-size:18px;padding:12px 22px;border-radius:10px;border:0;background:#1d4ed8;color:#fff;cursor:pointer">Sign in with Google</button><p><a href="#" id="adm_back">Back to the test</a></p></div>';
+  document.body.appendChild(ov);
+  document.getElementById("adm_back").addEventListener("click",function(e){e.preventDefault();location.hash="";ov.remove();openStart(false)});
+  document.getElementById("adm_btn").addEventListener("click",function(){F&&F.signInAdmin().then(function(ok){if(ok)location.reload();else document.getElementById("adm_err").textContent="This Google account is not the teacher account."},function(e){document.getElementById("adm_err").textContent="Sign-in failed: "+(e&&e.code||e)})});
+  if(!F)document.getElementById("adm_err").textContent="Firebase is not configured yet (see firebase-config.js).";
+  return;
+ }
+ if(isOwner&&wantAdmin){
+  loadJS("key.js",function(){loadJS("admin.js",function(){adminStart()},function(){openStart(false);toast("Admin file could not load")})},function(){openStart(false);toast("Key file could not load")});
+ }else{
+  openStart(isOwner);
+ }
+})();
+</script>
+</body>
+</html>
