@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B1–B2 Vocabulary and Grammar Placement Test</title>
+<style>
+:root{--bg:#f5f8fc;--card:#fff;--ink:#12233a;--mut:#5a6b82;--line:#d9e2ee;--pri:#1668e3;--pri2:#e6f0ff;--ok:#0f8a5f;--okbg:#e3f6ee;--bad:#c23b3b;--badbg:#fdeaea;--warn:#8a5a00;--warnbg:#fff3d6;--amber:#d98f00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1625;--card:#162236;--ink:#e8eef8;--mut:#9fb0c8;--line:#2a3a54;--pri:#5b9bff;--pri2:#1c2f52;--ok:#4fd1a0;--okbg:#10382c;--bad:#ff8a8a;--badbg:#3d1d1d;--warn:#ffd27a;--warnbg:#3a2e10;--amber:#ffc24d}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header.top h1{font-size:16px;margin:0;flex:1;min-width:180px}
+.pill{background:var(--pri2);color:var(--pri);border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}.timer.low{background:var(--badbg);color:var(--bad)}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+h2{font-size:20px;margin:0 0 8px}h3{font-size:17px;margin:0 0 6px}
+.mut{color:var(--mut);font-size:14px}
+.rule{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:12px 14px;font-size:15px}.rule b{display:block;margin-bottom:2px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--pri);background:var(--pri);color:#fff;padding:9px 16px;font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+label.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:640px){.row{grid-template-columns:1fr}}
+.q{border-top:1px solid var(--line);padding:14px 0}.q.first{border-top:0}.q .qt{font-weight:600;margin-bottom:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
+.opt:has(input:checked){border-color:var(--pri);background:var(--pri2)}.opt input{margin-top:5px}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--pri2);color:var(--pri);margin-left:6px}
+.res-ok{background:var(--okbg);color:var(--ok)}.res-bad{background:var(--badbg);color:var(--bad)}.res-warn{background:var(--warnbg);color:var(--warn)}
+.bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}.bar i.am{background:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.hide{display:none!important}
+.sticky-sub{position:sticky;bottom:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.kpi .v{font-size:30px;font-weight:800;color:var(--pri);line-height:1.1}.kpi .l{font-size:13px;color:var(--mut)}
+.hb{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}.hb span.l{width:120px;flex:none}.hb .bar{flex:1}.hb b{width:42px;text-align:right}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px}
+a{color:var(--pri)}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Part 2 · Vocabulary and Grammar Placement Test <span class="mut">· 30 questions · AI use PROHIBITED</span></h1>
+  <span id="prog" class="pill hide">0 / 30 answered</span>
+  <span id="timer" class="pill timer hide">20:00</span>
+</header>
+<main>
+<section id="start" class="card hide">
+  <h2>Vocabulary and Grammar placement test</h2>
+  <p class="mut">Level: B1 to B2 (CEFR) · 20 minutes · 30 multiple-choice questions · 30 points</p>
+  <p>Part A has 15 vocabulary questions and Part B has 15 grammar questions. The questions go from B1 to B2. After you submit, you see your score, a suggested level and the questions to review.</p>
+  <div class="rule"><b>AI rule for this test: PROHIBITED</b>Do not use ChatGPT or any AI tool, translation apps, dictionaries or help from other people. Phones stay in your bag.</div>
+  <div class="row" style="margin-top:12px">
+    <div><label for="sname" class="mut">Student code (no full name needed)</label><input id="sname" type="text" autocomplete="off" placeholder="same code as Part 1, e.g. S07"></div>
+    <div><label for="sclass" class="mut">Class</label><input id="sclass" type="text" autocomplete="off" placeholder="e.g. Reading 1A"></div>
+  </div>
+  <label class="chk"><input id="decl" type="checkbox"> <span>I will complete this test independently, without AI tools, translation apps or any unauthorised help.</span></label>
+  <div id="startMsg" class="rule hide" style="margin-bottom:12px"></div>
+  <button id="startBtn" disabled>Start test</button>
+  <p class="mut" style="margin-top:12px">Privacy: answers are saved with your student code and class only and are visible to your teacher only. <a href="index.html">Go to Part 1: Reading test</a></p>
+</section>
+<section id="testView" class="hide"><div id="qs"></div>
+  <div class="sticky-sub"><span class="mut" id="warn">Check your answers before you submit.</span><button id="submitBtn">Submit test</button></div>
+</section>
+<section id="done" class="hide"><div class="card"><h2 id="doneH">Test submitted</h2><p id="doneP"></p></div><div id="fb"></div></section>
+<section id="admin" class="hide"></section>
+</main>
+<div id="toast" class="toast hide" role="status"></div>
+<script type="module" src="fb.js"></script>
+<script src="lang.js"></script>
+<script>
+var db=null,uid=null,isOwner=false,ans={},left=1200,tick=null,meta={},warned=false;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function show(id,on){$(id).classList.toggle("hide",!on)}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.remove("hide");setTimeout(function(){t.classList.add("hide")},2400)}
+function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?"0":"")+m+":"+(x<10?"0":"")+x}
+function build(){
+ var h="";
+ [["V","Part A · Vocabulary","Choose the best word or phrase to complete each sentence."],["G","Part B · Grammar","Choose the correct answer."]].forEach(function(s){
+  h+='<div class="card"><h2>'+s[1]+'</h2><p class="mut">'+s[2]+'</p>';var first=true;
+  LQ.filter(function(q){return q.s===s[0]}).forEach(function(q){
+   h+='<div class="q'+(first?' first':'')+'"><div class="qt">'+q.n+'. '+esc(q.q)+'</div>'+q.c.map(function(c,k){return '<label class="opt"><input type="radio" name="l'+q.n+'" value="'+k+'"><span><b>'+"ABCD"[k]+'.</b> '+esc(c)+'</span></label>'}).join("")+'</div>';first=false});
+  h+='</div>'});
+ $("qs").innerHTML=h;
+ document.querySelectorAll("#qs input").forEach(function(el){el.addEventListener("change",collect)});
+}
+function collect(){var n=0;LQ.forEach(function(q){var r=document.querySelector('input[name=l'+q.n+']:checked');ans["q"+q.n]=r?Number(r.value):null;if(r)n++});$("prog").textContent=n+" / 30 answered";return n}
+function review(a,note){
+ var r=lres(a),h='<div class="card"><h2>Your result</h2><p style="font-size:34px;font-weight:800;color:var(--pri);margin:0">'+r.total+' / 30</p><p><b>Suggested level: '+esc(r.level.code)+'</b><br>'+esc(r.level.txt)+'</p><p>Vocabulary: <b>'+r.sec.V+' / 15</b> · Grammar: <b>'+r.sec.G+' / 15</b></p>'+
+ ["B1","B1+","B2"].map(function(n,i){var p=r.tier[i]/10*100;return '<div class="hb"><span class="l">'+n+' items</span><div class="bar"><i style="width:'+p+'%"></i></div><b>'+r.tier[i]+'/10</b></div>'}).join("")+
+ '<p class="mut">This is a provisional placement suggestion from one short test, not a CEFR certificate. Your teacher makes the final decision.</p>'+(note?'<div class="rule">'+esc(note)+'</div>':'')+'</div>';
+ var miss=LQ.filter(function(q){return !lok(a,q)});
+ h+='<div class="card"><h3>Questions to review</h3>'+(miss.length?'<table><tr><th>#</th><th>Question</th><th>Your answer</th><th>Correct</th></tr>'+miss.map(function(q){var v=a["q"+q.n];return '<tr><td>'+q.n+'</td><td>'+esc(q.q)+'</td><td>'+(v===null||v===undefined?'no answer':esc(q.c[v]))+'</td><td><b>'+esc(q.c[q.k])+'</b></td></tr>'}).join("")+'</table>':'<p>All correct. Well done.</p>')+'</div>';
+ h+='<div class="card"><a href="index.html">Go to Part 1: Reading test</a></div>';
+ return h;
+}
+function start(){
+ meta={code:$("sname").value.trim()||"(no code)",cls:$("sclass").value.trim()||"(no class)"};
+ show("start",false);show("testView",true);show("prog",true);show("timer",true);collect();$("timer").textContent=fmt(left);
+ tick=setInterval(function(){left--;$("timer").textContent=fmt(Math.max(left,0));if(left<=120)$("timer").classList.add("low");if(left<=0)finish(true)},1000);
+}
+function finish(force){
+ var n=collect();
+ if(!force&&n<30&&!warned){warned=true;$("warn").textContent="You answered "+n+" of 30. Press Submit again to finish anyway.";$("warn").style.color="var(--bad)";return}
+ clearInterval(tick);show("testView",false);show("timer",false);show("prog",false);show("done",true);window.scrollTo(0,0);
+ var used=1200-Math.max(left,0),a={};LQ.forEach(function(q){a["q"+q.n]=ans["q"+q.n]===undefined?null:ans["q"+q.n]});
+ var rec={code:meta.code,cls:meta.cls,answers:a,used:used,at:new Date().toISOString(),decl:true,v:1};
+ if(!db||!uid){$("doneH").textContent="Test finished (not saved)";$("doneP").textContent="Your teacher cannot see this result. Take a screenshot and send it to your teacher.";$("fb").innerHTML=review(a,"Not saved.");return}
+ $("doneH").textContent="Submitting…";$("doneP").textContent="Please wait.";
+ db.doc("langsubs/"+uid).set(rec).then(function(){$("doneH").textContent="Test submitted";$("doneP").textContent="Your answers were recorded. Your result is below.";$("fb").innerHTML=review(a,"")},
+ function(e){$("doneH").textContent="Test finished (not saved)";$("doneP").textContent="Your answers could not be saved ("+esc(e&&e.code||"error")+"). Take a screenshot and send it to your teacher.";$("fb").innerHTML=review(a,"Not saved.")});
+}
+function median(a){if(!a.length)return null;var b=a.slice().sort(function(x,y){return x-y}),m=Math.floor(b.length/2);return b.length%2?b[m]:(b[m-1]+b[m])/2}
+function hbar(l,p,txt,am){return '<div class="hb"><span class="l">'+esc(l)+'</span><div class="bar"><i class="'+(am?'am':'')+'" style="width:'+Math.max(0,Math.min(100,p))+'%"></i></div><b>'+esc(txt)+'</b></div>'}
+function renderAdmin(rows){
+ var A=$("admin");
+ if(!rows.length){A.innerHTML='<div class="card"><h2>Vocabulary and Grammar results</h2><p>No submissions yet. Students open <b>language.html</b> (the page address without #admin).</p><p><a href="index.html#admin">Back to the Reading dashboard</a></p></div>';return}
+ var rs=rows.map(function(s){return{s:s,r:lres(s.answers||{})}}),tots=rs.map(function(x){return x.r.total}),times=rows.filter(function(s){return s.used!==undefined}).map(function(s){return s.used/60});
+ var mean=tots.reduce(function(x,y){return x+y},0)/tots.length,lv={};rs.forEach(function(x){lv[x.r.level.code]=(lv[x.r.level.code]||0)+1});
+ var h='<div class="kpis"><div class="kpi"><div class="v">'+rows.length+'</div><div class="l">Submissions</div></div><div class="kpi"><div class="v">'+(Math.round(mean*10)/10)+'/30</div><div class="l">Mean score</div></div><div class="kpi"><div class="v">'+(times.length?Math.round(median(times)*10)/10+' min':'–')+'</div><div class="l">Median time (of 20)</div></div></div>';
+ h+='<div class="card"><h3>Suggested level (count of students)</h3>'+["Below B1","B1","B1+","B2"].map(function(k){var c=lv[k]||0;return hbar(k,c/rows.length*100,String(c),false)}).join("")+'</div>';
+ var bins=[0,0,0,0,0,0];tots.forEach(function(t){bins[Math.min(Math.floor(t/5),5)]++});var mx=Math.max.apply(null,bins.concat([1]));
+ h+='<div class="card"><h3>Score distribution (out of 30)</h3>'+["0–4","5–9","10–14","15–19","20–24","25–30"].map(function(l,i){return hbar(l,bins[i]/mx*100,String(bins[i]),false)}).join("")+'</div>';
+ var tp=[0,1,2].map(function(i){return rs.reduce(function(x,y){return x+y.r.tier[i]},0)/(rows.length*10)*100});
+ h+='<div class="card"><h3>Accuracy by item level</h3>'+["B1","B1+","B2"].map(function(n,i){return hbar(n+" items",tp[i],Math.round(tp[i])+"%",false)}).join("")+'<p class="mut">Accuracy should fall from B1 to B2. If it does not, check the items.</p></div>';
+ h+='<div class="card"><h3>Item facility (% correct)</h3>'+LQ.map(function(q){var p=rows.filter(function(s){return lok(s.answers||{},q)}).length/rows.length*100;return hbar("Q"+q.n+" ("+q.s+")",p,Math.round(p)+"%",rows.length>=5&&(p<20||p>90))}).join("")+'<p class="mut">Amber = under 20% or over 90% correct (with 5+ students): check the item.</p></div>';
+ h+='<div class="card"><h3>Submissions</h3><table><tr><th>Code</th><th>Class</th><th>Vocab /15</th><th>Grammar /15</th><th>Total /30</th><th>Level</th><th>Min</th></tr>'+rs.slice().sort(function(a,b){return String(a.s.code).localeCompare(String(b.s.code))}).map(function(x){return '<tr><td>'+esc(x.s.code)+'</td><td>'+esc(x.s.cls)+'</td><td>'+x.r.sec.V+'</td><td>'+x.r.sec.G+'</td><td>'+x.r.total+'</td><td>'+esc(x.r.level.code)+'</td><td>'+(x.s.used!==undefined?Math.round(x.s.used/60):'–')+'</td></tr>'}).join("")+'</table></div><p><a href="index.html#admin">Back to the Reading dashboard</a></p>';
+ A.innerHTML=h;
+}
+function openStart(){
+ build();show("start",true);
+ $("decl").addEventListener("change",function(){$("startBtn").disabled=!$("decl").checked});
+ $("startBtn").addEventListener("click",start);$("submitBtn").addEventListener("click",function(){finish(false)});
+ var msg=$("startMsg");
+ if(!db||!uid){msg.textContent="Saving is unavailable for you. You can still take the test, but your teacher will not see your result.";msg.classList.remove("hide")}
+ else db.doc("langsubs/"+uid).get().then(function(s){if(s.exists){show("start",false);show("done",true);$("doneH").textContent="Already submitted";$("doneP").textContent="Each student can submit once. Ask your teacher for a retest.";$("fb").innerHTML=review((s.data()||{}).answers||{},"")}},function(){});
+}
+(async function(){
+ var F=null;
+ try{var t0=Date.now();while(!window.fbReady&&Date.now()-t0<8000)await new Promise(function(r){setTimeout(r,50)});F=await window.fbReady}catch(e){F=null}
+ if(F){db=F.db;isOwner=F.isOwner;uid=F.uid}
+ var wantAdmin=location.hash==="#admin";
+ if(wantAdmin&&!isOwner){
+  show("admin",true);$("admin").innerHTML='<div class="card"><h2>Teacher dashboard</h2><p>Sign in with the teacher Google account.</p><p id="adm_err" style="color:#b91c1c"></p><button id="adm_btn">Sign in with Google</button> <a href="language.html" id="adm_back">Back to the test</a></div>';
+  $("adm_back").addEventListener("click",function(e){e.preventDefault();location.hash="";location.reload()});
+  $("adm_btn").addEventListener("click",function(){F&&F.signInAdmin().then(function(ok){if(ok)location.reload();else $("adm_err").textContent="This Google account is not the teacher account."},function(e){$("adm_err").textContent="Sign-in failed: "+(e&&e.code||e)})});
+  if(!F)$("adm_err").textContent="Firebase is not available.";
+  return;
+ }
+ if(wantAdmin&&isOwner){
+  show("admin",true);$("admin").innerHTML='<div class="card">Loading…</div>';
+  db.collection("langsubs").onSnapshot(function(s){renderAdmin(s.docs.map(function(d){return Object.assign({id:d.id},d.data())}))},function(){$("admin").innerHTML='<div class="card">Could not load. Check the Firestore rules for langsubs.</div>'});
+  return;
+ }
+ openStart();
+})();
+</script>
+</body>
+</html>
